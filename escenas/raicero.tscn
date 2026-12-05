@@ -1,0 +1,51 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/raicero.gd" id="1_ai"]
+[ext_resource type="PackedScene" path="res://modelos/enemigos/raicero_visual.scn" id="2_modelo"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_raicero"]
+radius = 0.29
+height = 1.62
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_borde"]
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.13, 0.085, 0.054, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ambar"]
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.83, 0.52, 0.26, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_borde"]
+material = SubResource("StandardMaterial3D_borde")
+size = Vector2(0.67, 0.073)
+
+[sub_resource type="QuadMesh" id="QuadMesh_vida"]
+material = SubResource("StandardMaterial3D_ambar")
+size = Vector2(0.62, 0.036)
+
+[node name="Raicero" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 7
+floor_snap_length = 0.25
+script = ExtResource("1_ai")
+
+[node name="Capsula" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.81, 0)
+shape = SubResource("CapsuleShape3D_raicero")
+
+[node name="Visual" parent="." instance=ExtResource("2_modelo")]
+
+[node name="Indicador" type="Node3D" parent="."]
+visible = false
+position = Vector3(0, 2.05, 0)
+
+[node name="Fondo" type="MeshInstance3D" parent="Indicador"]
+cast_shadow = 0
+mesh = SubResource("QuadMesh_borde")
+
+[node name="Vida" type="MeshInstance3D" parent="Indicador"]
+position = Vector3(0, 0, 0.006)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_vida")

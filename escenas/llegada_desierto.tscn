@@ -1,0 +1,67 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/ren_desierto_jugable.tscn" id="1_ren"]
+[ext_resource type="PackedScene" path="res://escenas/terreno_llegada_desierto.scn" id="2_terreno"]
+[ext_resource type="Material" path="res://materiales/suelo_desierto.tres" id="3_suelo"]
+[ext_resource type="PackedScene" path="res://escenas/aldea_desierto.scn" id="4_aldea"]
+[ext_resource type="PackedScene" path="res://escenas/canon_desierto.scn" id="5_canon"]
+[ext_resource type="PackedScene" path="res://escenas/vida_aldea_desierto.scn" id="6_vida"]
+[ext_resource type="Material" path="res://materiales/agua_cisterna.tres" id="7_agua"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_desierto"]
+sky_top_color = Color(0.42, 0.40, 0.42, 1)
+sky_horizon_color = Color(0.78, 0.65, 0.53, 1)
+sky_curve = 0.24
+ground_bottom_color = Color(0.46, 0.34, 0.28, 1)
+ground_horizon_color = Color(0.78, 0.65, 0.53, 1)
+sun_angle_max = 16.0
+
+[sub_resource type="Sky" id="Sky_desierto"]
+sky_material = SubResource("ProceduralSkyMaterial_desierto")
+
+[sub_resource type="Environment" id="Environment_desierto"]
+background_mode = 2
+sky = SubResource("Sky_desierto")
+ambient_light_source = 2
+ambient_light_color = Color(0.77, 0.68, 0.61, 1)
+ambient_light_energy = 0.58
+reflected_light_source = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.66, 0.59, 0.55, 1)
+fog_sky_affect = 0.16
+fog_density = 0.61
+fog_depth_begin = 23.0
+fog_depth_end = 118.0
+fog_depth_curve = 1.45
+
+[node name="LlegadaDesierto" type="Node3D"]
+
+[node name="Terreno" parent="." instance=ExtResource("2_terreno")]
+
+[node name="Aldea" parent="." instance=ExtResource("4_aldea")]
+
+[node name="VidaDeLaAldea" parent="." instance=ExtResource("6_vida")]
+
+[node name="Canon" parent="." instance=ExtResource("5_canon")]
+
+[node name="Cielo" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_desierto")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-26, -55, 0)
+light_color = Color(1, 0.91, 0.81, 1)
+light_energy = 0.89
+shadow_enabled = true
+
+[node name="Ren" parent="." instance=ExtResource("1_ren")]
+position = Vector3(1.1, 0.19, 8.0)
+
+[node name="Superficie" parent="Terreno" index="0"]
+material_override = ExtResource("3_suelo")
+
+[node name="Agua" parent="Aldea/Cisterna" index="1"]
+material_override = ExtResource("7_agua")
+
+[editable path="Terreno"]
+[editable path="Aldea"]

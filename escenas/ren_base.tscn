@@ -1,0 +1,222 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://scripts/ren_jugable.gd" id="1"]
+[ext_resource type="PackedScene" path="res://modelos/ren/daga_izquierda.scn" id="3_daga_i"]
+[ext_resource type="PackedScene" path="res://modelos/ren/daga_derecha.scn" id="4_daga_d"]
+[ext_resource type="Script" path="res://scripts/ren_combate.gd" id="5_combate"]
+[ext_resource type="PackedScene" path="res://escenas/vida_ren.tscn" id="6_vida"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ren"]
+radius = 0.32
+height = 1.92
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_camera"]
+radius = 0.20
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_reposo"]
+animation = &"Reposo"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_caminar"]
+animation = &"Caminar"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_correr"]
+animation = &"Correr"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_locomo"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_reposo")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_caminar")
+blend_point_1/pos = 4.4
+blend_point_2/node = SubResource("AnimationNodeAnimation_correr")
+blend_point_2/pos = 6.6
+min_space = 0.0
+max_space = 6.6
+value_label = "Velocidad"
+sync = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_despegue"]
+animation = &"Saltos/Despegue"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_segundo"]
+animation = &"Saltos/SegundoSalto"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_caida"]
+animation = &"Saltos/Caida"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_aterrizaje"]
+animation = &"Saltos/Aterrizaje"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_fase"]
+xfade_time = 0.075
+input_0/name = "Suelo"
+input_0/reset = false
+input_1/name = "Despegue"
+input_2/name = "SegundoSalto"
+input_3/name = "Caida"
+input_4/name = "Aterrizaje"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_guardia"]
+animation = &"Dagas/Guardia"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_porte"]
+animation = &"Dagas/Porte"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_apoyo"]
+animation = &"Dagas/Guardia"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_postura"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_apoyo"]
+filter_enabled = true
+filters = ["Esqueleto de Ren/Skeleton3D:chest", "Esqueleto de Ren/Skeleton3D:foot.L", "Esqueleto de Ren/Skeleton3D:foot.R", "Esqueleto de Ren/Skeleton3D:hips", "Esqueleto de Ren/Skeleton3D:shin.L", "Esqueleto de Ren/Skeleton3D:shin.R", "Esqueleto de Ren/Skeleton3D:spine", "Esqueleto de Ren/Skeleton3D:thigh.L", "Esqueleto de Ren/Skeleton3D:thigh.R"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_empunadura"]
+filter_enabled = true
+filters = ["Esqueleto de Ren/Skeleton3D:fingers.L", "Esqueleto de Ren/Skeleton3D:fingers.R", "Esqueleto de Ren/Skeleton3D:forearm.L", "Esqueleto de Ren/Skeleton3D:forearm.R", "Esqueleto de Ren/Skeleton3D:hand.L", "Esqueleto de Ren/Skeleton3D:hand.R", "Esqueleto de Ren/Skeleton3D:mantle.L", "Esqueleto de Ren/Skeleton3D:thumb.L", "Esqueleto de Ren/Skeleton3D:thumb.R", "Esqueleto de Ren/Skeleton3D:upper_arm.L", "Esqueleto de Ren/Skeleton3D:upper_arm.R"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_corte_izq"]
+animation = &"Combate/CorteIzquierdo"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_corte_der"]
+animation = &"Combate/CorteDerecho"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_corte_bajo"]
+animation = &"Combate/CorteBajo"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_corte_doble"]
+animation = &"Combate/CorteDoble"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_combo"]
+allow_transition_to_self = true
+xfade_time = 0.052
+input_0/name = "CorteIzquierdo"
+input_1/name = "CorteDerecho"
+input_2/name = "CorteBajo"
+input_3/name = "CorteDoble"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ataque"]
+filter_enabled = true
+filters = ["Esqueleto de Ren/Skeleton3D:chest", "Esqueleto de Ren/Skeleton3D:fingers.L", "Esqueleto de Ren/Skeleton3D:fingers.R", "Esqueleto de Ren/Skeleton3D:forearm.L", "Esqueleto de Ren/Skeleton3D:forearm.R", "Esqueleto de Ren/Skeleton3D:hand.L", "Esqueleto de Ren/Skeleton3D:hand.R", "Esqueleto de Ren/Skeleton3D:mantle.L", "Esqueleto de Ren/Skeleton3D:spine", "Esqueleto de Ren/Skeleton3D:thumb.L", "Esqueleto de Ren/Skeleton3D:thumb.R", "Esqueleto de Ren/Skeleton3D:upper_arm.L", "Esqueleto de Ren/Skeleton3D:upper_arm.R"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_movimiento"]
+nodes/Locomocion/node = SubResource("AnimationNodeBlendSpace1D_locomo")
+nodes/Locomocion/position = Vector2(20, 30)
+nodes/Despegue/node = SubResource("AnimationNodeAnimation_despegue")
+nodes/Despegue/position = Vector2(20, 150)
+nodes/SegundoSalto/node = SubResource("AnimationNodeAnimation_segundo")
+nodes/SegundoSalto/position = Vector2(20, 260)
+nodes/Caida/node = SubResource("AnimationNodeAnimation_caida")
+nodes/Caida/position = Vector2(20, 370)
+nodes/Aterrizaje/node = SubResource("AnimationNodeAnimation_aterrizaje")
+nodes/Aterrizaje/position = Vector2(20, 480)
+nodes/Fase/node = SubResource("AnimationNodeTransition_fase")
+nodes/Fase/position = Vector2(290, 190)
+nodes/Guardia/node = SubResource("AnimationNodeAnimation_guardia")
+nodes/Guardia/position = Vector2(20, 620)
+nodes/Porte/node = SubResource("AnimationNodeAnimation_porte")
+nodes/Porte/position = Vector2(20, 730)
+nodes/PosturaDagas/node = SubResource("AnimationNodeBlend2_postura")
+nodes/PosturaDagas/position = Vector2(290, 590)
+nodes/ApoyoGuardia/node = SubResource("AnimationNodeAnimation_apoyo")
+nodes/ApoyoGuardia/position = Vector2(290, 400)
+nodes/ApoyoDagas/node = SubResource("AnimationNodeBlend2_apoyo")
+nodes/ApoyoDagas/position = Vector2(510, 190)
+nodes/Empunadura/node = SubResource("AnimationNodeBlend2_empunadura")
+nodes/Empunadura/position = Vector2(730, 300)
+nodes/CorteIzquierdo/node = SubResource("AnimationNodeAnimation_corte_izq")
+nodes/CorteIzquierdo/position = Vector2(20, 950)
+nodes/CorteDerecho/node = SubResource("AnimationNodeAnimation_corte_der")
+nodes/CorteDerecho/position = Vector2(20, 1050)
+nodes/CorteBajo/node = SubResource("AnimationNodeAnimation_corte_bajo")
+nodes/CorteBajo/position = Vector2(20, 1150)
+nodes/CorteDoble/node = SubResource("AnimationNodeAnimation_corte_doble")
+nodes/CorteDoble/position = Vector2(20, 1250)
+nodes/Combo/node = SubResource("AnimationNodeTransition_combo")
+nodes/Combo/position = Vector2(320, 1000)
+nodes/Ataque/node = SubResource("AnimationNodeBlend2_ataque")
+nodes/Ataque/position = Vector2(950, 420)
+nodes/output/position = Vector2(1170, 420)
+node_connections = [
+&"output", 0, &"Ataque",
+&"Ataque", 0, &"Empunadura",
+&"Ataque", 1, &"Combo",
+&"Combo", 0, &"CorteIzquierdo",
+&"Combo", 1, &"CorteDerecho",
+&"Combo", 2, &"CorteBajo",
+&"Combo", 3, &"CorteDoble",
+&"Empunadura", 0, &"ApoyoDagas",
+&"Empunadura", 1, &"PosturaDagas",
+&"ApoyoDagas", 0, &"Fase",
+&"ApoyoDagas", 1, &"ApoyoGuardia",
+&"PosturaDagas", 0, &"Guardia",
+&"PosturaDagas", 1, &"Porte",
+&"Fase", 0, &"Locomocion",
+&"Fase", 1, &"Despegue",
+&"Fase", 2, &"SegundoSalto",
+&"Fase", 3, &"Caida",
+&"Fase", 4, &"Aterrizaje"
+]
+
+[node name="Ren" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 11
+floor_snap_length = 0.28
+script = ExtResource("1")
+
+[node name="Capsula" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.96, 0)
+shape = SubResource("CapsuleShape3D_ren")
+
+[node name="Modelo" type="Node3D" parent="."]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Dagas" type="Node3D" parent="."]
+visible = false
+
+[node name="ManoIzquierda" type="BoneAttachment3D" parent="Dagas"]
+bone_name = "hand.L"
+use_external_skeleton = true
+external_skeleton = NodePath("../../Modelo/RenVisual/Esqueleto de Ren/Skeleton3D")
+
+[node name="DagaIzquierda" parent="Dagas/ManoIzquierda" instance=ExtResource("3_daga_i")]
+position = Vector3(0.023705, 0.070249, 0.009595)
+
+[node name="ManoDerecha" type="BoneAttachment3D" parent="Dagas"]
+bone_name = "hand.R"
+use_external_skeleton = true
+external_skeleton = NodePath("../../Modelo/RenVisual/Esqueleto de Ren/Skeleton3D")
+
+[node name="DagaDerecha" parent="Dagas/ManoDerecha" instance=ExtResource("4_daga_d")]
+position = Vector3(-0.023705, 0.070249, 0.009595)
+
+[node name="AnimacionLocomocion" type="AnimationTree" parent="."]
+active = false
+tree_root = SubResource("AnimationNodeBlendTree_movimiento")
+anim_player = NodePath("../Modelo/RenVisual/AnimationPlayer")
+callback_mode_process = 0
+parameters/Locomocion/blend_position = 0.0
+parameters/PosturaDagas/blend_amount = 0.0
+parameters/Empunadura/blend_amount = 0.0
+parameters/ApoyoDagas/blend_amount = 0.0
+parameters/Ataque/blend_amount = 0.0
+
+[node name="Combate" type="Node3D" parent="."]
+script = ExtResource("5_combate")
+
+[node name="Vida" parent="." instance=ExtResource("6_vida")]
+
+[node name="Orbita" type="Node3D" parent="."]
+position = Vector3(0, 1.44, 0)
+
+[node name="Inclinacion" type="Node3D" parent="Orbita"]
+rotation_degrees = Vector3(-14, 0, 0)
+
+[node name="Brazo" type="SpringArm3D" parent="Orbita/Inclinacion"]
+shape = SubResource("SphereShape3D_camera")
+spring_length = 4.6
+margin = 0.14
+collision_mask = 1
+
+[node name="Camara" type="Camera3D" parent="Orbita/Inclinacion/Brazo"]
+current = true
+fov = 67.0

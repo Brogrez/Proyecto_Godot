@@ -1,0 +1,153 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/blanco_practica.gd" id="1_blanco"]
+[ext_resource type="Shader" path="res://materiales/vegetacion_bosque.gdshader" id="2_corteza"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_blanco"]
+radius = 0.29
+height = 1.05
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_poste"]
+height = 1.44
+radius = 0.12
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_corteza"]
+shader = ExtResource("2_corteza")
+shader_parameter/tinte = Color(0.37, 0.226, 0.132, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lino"]
+resource_local_to_scene = true
+albedo_color = Color(0.47, 0.316, 0.207, 1)
+roughness = 0.97
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cuerda"]
+albedo_color = Color(0.63, 0.48, 0.29, 1)
+roughness = 0.97
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_centro"]
+albedo_color = Color(0.36, 0.17, 0.091, 1)
+roughness = 0.96
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_poste"]
+top_radius = 0.103
+bottom_radius = 0.159
+height = 1.62
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+top_radius = 0.14
+bottom_radius = 0.25
+height = 0.21
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_almohadilla"]
+top_radius = 0.273
+bottom_radius = 0.259
+height = 0.217
+radial_segments = 16
+rings = 2
+
+[sub_resource type="TorusMesh" id="TorusMesh_amarre"]
+inner_radius = 0.239
+outer_radius = 0.284
+rings = 16
+ring_segments = 7
+
+[sub_resource type="TorusMesh" id="TorusMesh_marca"]
+inner_radius = 0.119
+outer_radius = 0.137
+rings = 16
+ring_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_astilla"]
+albedo_color = Color(0.79, 0.59, 0.31, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="BoxMesh_astilla"]
+material = SubResource("StandardMaterial3D_astilla")
+size = Vector3(0.014, 0.036, 0.009)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_astillas"]
+direction = Vector3(0, 0.55, 1)
+spread = 57.0
+initial_velocity_min = 0.75
+initial_velocity_max = 2.25
+angular_velocity_min = -290.0
+angular_velocity_max = 290.0
+gravity = Vector3(0, -7.8, 0)
+scale_min = 0.65
+scale_max = 1.46
+
+[node name="BlancoPractica" type="Area3D"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_blanco")
+
+[node name="ZonaDeImpacto" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.02, 0.09)
+shape = SubResource("CapsuleShape3D_blanco")
+
+[node name="SoporteSolido" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Colision" type="CollisionShape3D" parent="SoporteSolido"]
+position = Vector3(0, 0.73, 0)
+shape = SubResource("CylinderShape3D_poste")
+
+[node name="Poste" type="Node3D" parent="."]
+
+[node name="Tronco" type="MeshInstance3D" parent="Poste"]
+position = Vector3(0, 0.81, 0)
+rotation_degrees = Vector3(0, 12, -2)
+material_override = SubResource("ShaderMaterial_corteza")
+mesh = SubResource("CylinderMesh_poste")
+
+[node name="Base" type="MeshInstance3D" parent="Poste"]
+position = Vector3(0, 0.1, 0)
+material_override = SubResource("ShaderMaterial_corteza")
+mesh = SubResource("CylinderMesh_base")
+
+[node name="CuerdaSuperior" type="MeshInstance3D" parent="Poste"]
+position = Vector3(0.023, 1.44, 0)
+scale = Vector3(0.475, 0.6, 0.475)
+material_override = SubResource("StandardMaterial3D_cuerda")
+mesh = SubResource("TorusMesh_amarre")
+
+[node name="CuerdaInferior" type="MeshInstance3D" parent="Poste"]
+position = Vector3(0.003, 0.744, 0)
+scale = Vector3(0.513, 0.71, 0.513)
+material_override = SubResource("StandardMaterial3D_cuerda")
+mesh = SubResource("TorusMesh_amarre")
+
+[node name="Blanco" type="Node3D" parent="Poste"]
+position = Vector3(0, 1.13, 0.164)
+
+[node name="Almohadilla" type="MeshInstance3D" parent="Poste/Blanco"]
+rotation_degrees = Vector3(90, 0, 0)
+material_override = SubResource("StandardMaterial3D_lino")
+mesh = SubResource("CylinderMesh_almohadilla")
+
+[node name="Amarre" type="MeshInstance3D" parent="Poste/Blanco"]
+position = Vector3(0, 0, 0.086)
+rotation_degrees = Vector3(90, 0, 0)
+material_override = SubResource("StandardMaterial3D_cuerda")
+mesh = SubResource("TorusMesh_amarre")
+
+[node name="Marca" type="MeshInstance3D" parent="Poste/Blanco"]
+position = Vector3(0, 0, 0.107)
+rotation_degrees = Vector3(90, 0, 0)
+material_override = SubResource("StandardMaterial3D_centro")
+mesh = SubResource("TorusMesh_marca")
+
+[node name="Astillas" type="GPUParticles3D" parent="."]
+position = Vector3(0, 1.13, 0.28)
+emitting = false
+amount = 17
+lifetime = 0.32
+one_shot = true
+explosiveness = 0.93
+process_material = SubResource("ParticleProcessMaterial_astillas")
+draw_pass_1 = SubResource("BoxMesh_astilla")

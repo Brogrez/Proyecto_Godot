@@ -1,0 +1,26 @@
+[gd_resource type="Environment" load_steps=3 format=3]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_niebla"]
+sky_top_color = Color(0.10, 0.115, 0.16, 1)
+sky_horizon_color = Color(0.415, 0.455, 0.54, 1)
+sky_curve = 0.28
+ground_bottom_color = Color(0.17, 0.16, 0.19, 1)
+ground_horizon_color = Color(0.415, 0.455, 0.54, 1)
+sun_angle_max = 13.0
+
+[sub_resource type="Sky" id="Sky_niebla"]
+sky_material = SubResource("ProceduralSkyMaterial_niebla")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_niebla")
+ambient_light_source = 2
+ambient_light_color = Color(0.60, 0.61, 0.70, 1)
+ambient_light_energy = 0.41
+fog_enabled = true
+fog_light_color = Color(0.295, 0.34, 0.445, 1)
+fog_sun_scatter = 0.09
+fog_density = 0.040
+fog_height = 0.56
+fog_height_density = 0.119
+fog_sky_affect = 0.42
